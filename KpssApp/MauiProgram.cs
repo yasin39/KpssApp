@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using KpssApp.Services;
+using KpssApp.ViewModels;
 using KpssApp.Views;
 
 namespace KpssApp
@@ -19,20 +20,21 @@ namespace KpssApp
 
             // ---- Services (DI) ----
             builder.Services.AddSingleton<IDatabaseService, DatabaseService>();
-            builder.Services.AddTransient<PomodoroPage>();
-            builder.Services.AddTransient<RoutinePage>();
-            builder.Services.AddTransient<MistakeBoxPage>();
-            builder.Services.AddTransient<FlashcardPage>();
-            // Faz 1: PomodoroService
+            builder.Services.AddSingleton<IPomodoroService, PomodoroService>();
             // Faz 2: RoutineService
             // Faz 3: SpacedRepetitionService
             // Faz 4: FlashcardService, NotificationService
 
             // ---- ViewModels ----
-            // Her modülde ilgili ViewModel buraya eklenecek
+            builder.Services.AddSingleton<PomodoroViewModel>();
+            builder.Services.AddTransient<ForestViewModel>();
 
             // ---- Views (Pages) ----
-            // Her modülde ilgili Page buraya eklenecek
+            builder.Services.AddTransient<PomodoroPage>();
+            builder.Services.AddTransient<ForestPage>();
+            builder.Services.AddTransient<RoutinePage>();
+            builder.Services.AddTransient<MistakeBoxPage>();
+            builder.Services.AddTransient<FlashcardPage>();
 
 #if DEBUG
             builder.Logging.AddDebug();

@@ -1,17 +1,29 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using KpssApp.Services;
 
 namespace KpssApp
 {
     public partial class App : Application
     {
-        public App()
+        private readonly IPomodoroService _pomodoroService;
+
+        public App(IPomodoroService pomodoroService)
         {
             InitializeComponent();
+            _pomodoroService = pomodoroService;
         }
 
-        protected override Window CreateWindow(IActivationState? activationState)
+        protected override Window CreateWindow(IActivationState activationState)
         {
-            return new Window(new AppShell());
+            var window = new Window(new AppShell());
+
+            window.Stopped += OnWindowStopped;
+
+            return window;
+        }
+
+        private async void OnWindowStopped(object sender, EventArgs e)
+        {
+            await _pomodoroService.MarkInterruptedAsync();
         }
     }
 }

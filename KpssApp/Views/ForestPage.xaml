@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KpssApp.Views.ForestPage"
+             Title="Orman"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="18">
+
+            <Label Text="Ormanım"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource DeepForest}" />
+
+            <Label Text="Bugün"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextMuted}" />
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="14">
+
+                <Border Grid.Column="0"
+                        BackgroundColor="{StaticResource SurfaceCard}"
+                        Stroke="{StaticResource LeafGreen}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding TodayMinutes, StringFormat='{0} dk'}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource ForestGreen}" />
+                        <Label Text="odak süresi"
+                               FontSize="13"
+                               TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1"
+                        BackgroundColor="{StaticResource SurfaceCard}"
+                        Stroke="{StaticResource LeafGreen}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding TodayTrees}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource ForestGreen}" />
+                        <Label Text="ağaç dikildi"
+                               FontSize="13"
+                               TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="Son 7 gün"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextMuted}" />
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="14">
+
+                <Border Grid.Column="0"
+                        BackgroundColor="{StaticResource SurfaceCard}"
+                        Stroke="{StaticResource LeafGreen}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding WeekMinutes, StringFormat='{0} dk'}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource ForestGreen}" />
+                        <Label Text="odak süresi"
+                               FontSize="13"
+                               TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1"
+                        BackgroundColor="{StaticResource SurfaceCard}"
+                        Stroke="{StaticResource LeafGreen}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding WeekTrees}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource ForestGreen}" />
+                        <Label Text="ağaç dikildi"
+                               FontSize="13"
+                               TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border BackgroundColor="{StaticResource SurfaceCard}"
+                    Stroke="{StaticResource LeafGreen}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Günlük odak (dk)"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource DeepForest}" />
+                    <GraphicsView x:Name="WeeklyChartView"
+                                  HeightRequest="160" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="{StaticResource LeafTint}"
+                    Stroke="{StaticResource LeafGreen}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="20">
+                <VerticalStackLayout Spacing="12"
+                                     HorizontalOptions="Center">
+                    <Label Text="{Binding TotalTrees}"
+                           FontSize="34"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource DeepForest}"
+                           HorizontalOptions="Center" />
+                    <Label Text="toplam ağaç"
+                           FontSize="14"
+                           TextColor="{StaticResource Bark}"
+                           HorizontalOptions="Center" />
+
+                    <FlexLayout BindableLayout.ItemsSource="{Binding TreeIcons}"
+                                Wrap="Wrap"
+                                JustifyContent="Center"
+                                AlignItems="Center">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Label Text="{Binding}"
+                                       FontSize="26"
+                                       Margin="3" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

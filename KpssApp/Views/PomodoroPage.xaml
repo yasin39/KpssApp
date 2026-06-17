@@ -4,13 +4,64 @@
              x:Class="KpssApp.Views.PomodoroPage"
              Title="Pomodoro"
              BackgroundColor="{StaticResource PageBackground}">
+    
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Orman"
+                     Command="{Binding OpenForestCommand}" />
+    </ContentPage.ToolbarItems>
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="22"
+                             VerticalOptions="Center">
 
-    <Grid>
-        <Label Text="Pomodoro"
-               FontSize="22"
-               TextColor="{StaticResource DeepForest}"
-               HorizontalOptions="Center"
-               VerticalOptions="Center" />
-    </Grid>
+            <Label Text="Çalışma İstasyonu"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource DeepForest}"
+                   HorizontalOptions="Center" />
+
+            <Label Text="{Binding StatusText}"
+                   FontSize="15"
+                   TextColor="{StaticResource TextMuted}"
+                   HorizontalTextAlignment="Center"
+                   HorizontalOptions="Center" />
+
+            <Grid HeightRequest="300"
+                  WidthRequest="300"
+                  HorizontalOptions="Center">
+
+                <GraphicsView x:Name="SaplingView" />
+
+                <Label Text="{Binding TimeText}"
+                       FontSize="46"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource DeepForest}"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <Button Text="Başla"
+                    Command="{Binding StartCommand}"
+                    IsVisible="{Binding IsNotRunning}"
+                    BackgroundColor="{StaticResource ForestGreen}"
+                    TextColor="White"
+                    CornerRadius="22"
+                    HeightRequest="52"
+                    WidthRequest="200"
+                    HorizontalOptions="Center" />
+
+            <Button Text="Vazgeç"
+                    Command="{Binding CancelCommand}"
+                    IsVisible="{Binding IsRunning}"
+                    BackgroundColor="{StaticResource Bark}"
+                    TextColor="White"
+                    CornerRadius="22"
+                    HeightRequest="52"
+                    WidthRequest="200"
+                    HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>
