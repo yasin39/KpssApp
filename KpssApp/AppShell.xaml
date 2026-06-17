@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:KpssApp.Views"
+       x:Class="KpssApp.AppShell"
+       Title="KpssApp">
+
+    <TabBar>
+        <ShellContent Title="Pomodoro"
+                      ContentTemplate="{DataTemplate views:PomodoroPage}"
+                      Route="PomodoroPage" />
+        <ShellContent Title="Rutin"
+                      ContentTemplate="{DataTemplate views:RoutinePage}"
+                      Route="RoutinePage" />
+        <ShellContent Title="Hata Kutusu"
+                      ContentTemplate="{DataTemplate views:MistakeBoxPage}"
+                      Route="MistakeBoxPage" />
+        <ShellContent Title="Kartlar"
+                      ContentTemplate="{DataTemplate views:FlashcardPage}"
+                      Route="FlashcardPage" />
+    </TabBar>
+
+</Shell>

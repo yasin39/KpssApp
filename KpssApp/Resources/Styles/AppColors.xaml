@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="PageBackground">#F4F1E8</Color>
+    <Color x:Key="SurfaceCard">#FBFAF5</Color>
+    <Color x:Key="ForestGreen">#3B6D11</Color>
+    <Color x:Key="LeafGreen">#97C459</Color>
+    <Color x:Key="LeafTint">#EAF3DE</Color>
+    <Color x:Key="DeepForest">#173404</Color>
+    <Color x:Key="TextMuted">#888780</Color>
+    <Color x:Key="Bark">#6B4F3A</Color>
+
+</ResourceDictionary>
